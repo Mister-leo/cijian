@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>词笺 Cijian · 英文原文阅读助手</title>
+<meta name="description" content="Read English in context with inline definitions, sentence breakdowns and paragraph explanations. 词笺让释义留在原词旁，帮你看懂长句和段落。">
+<style>
+:root{--ink:#113f35;--green:#116250;--paper:#faf9f3;--line:#d8dfd5;--mint:#dbf1df;scroll-behavior:smooth;scroll-padding-top:32px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}
+button{cursor:pointer;background:none;border:0;font:inherit;color:inherit;padding:0}
+:focus-visible{outline:3px solid #ce7b21;outline-offset:4px}
+.wrap{max-width:1200px;padding:0 40px;margin:auto}
+nav,footer,.row,.brand,.tabs,.tools{display:flex;align-items:center;gap:24px}
+nav{min-height:88px;border-bottom:1px solid var(--line);font-size:15px}
+.brand{margin-right:auto;font-size:21px;gap:10px;font-weight:700;letter-spacing:-.4px}
+.brand img{width:39px;height:39px}nav button{border:1px solid #afc0b4;padding:5px 15px;border-radius:24px}
+.hero{display:grid;grid-template-columns: .9fr 1.1fr;align-items:center;gap:5%;padding:82px 0 94px}
+.eyebrow{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:1.8px;text-transform:uppercase;color:var(--green)}
+h1,h2,h3,p{margin:0}
+h1{font:700 clamp(40px,4.5vw,63px)/1.24 Georgia,"Songti SC",serif;letter-spacing:-2px;margin:22px 0}
+html:lang(en) h1{font-weight:500;font-size:clamp(48px,5vw,70px);line-height:1.06}
+em{color:#18785d;font-style:normal;position:relative;white-space:nowrap}
+html:lang(en) em{font-style:italic}
+em:after{content:"";position:absolute;bottom:-6px;left:1%;width:96%;height:9px;border-top:4px solid #e7a44b;border-radius:50%;transform:rotate(-2deg)}
+.lead{font-size:18px;line-height:1.8;color:#4a685f;max-width:430px;margin:26px 0 30px}
+.cta{display:inline-block;padding:13px 23px;background:var(--ink);color:white;border-radius:10px;font-weight:600}
+.cta:hover{background:var(--green);text-decoration:none}
+small,.note{font-size:14px;color:#526e65;line-height:1.6}
+.note{margin-top:16px}
+.stage{position:relative;background:#dcecdf;background-image:radial-gradient(#bdd7c8 .8px,transparent 1px);background-size:14px 14px;border-radius:26px;padding:39px 29px 26px}
+.sheet{position:relative;background:#fffefa;padding:30px 32px 25px;border-radius:12px;box-shadow:0 12px 24px #18462a12,0 2px 4px #1748340d}
+.sheet:after{position:absolute;content:"";top:0;right:32px;width:24px;height:42px;background:#eaaa4f;clip-path:polygon(0 0,100% 0,100% 100%,50% 79%,0 100%)}
+.sheet h2{font:normal 28px/1.15 Georgia,serif;margin:12px 0 15px}
+.tabs{gap:5px;margin:0 0 16px;flex-wrap:wrap}
+.tabs button{font-size:14px;font-weight:600;padding:7px 13px;border-radius:20px;background:#ffffffb8}
+.tabs [aria-pressed=true]{background:var(--green);color:white}
+.prose{font:21px/1.85 Georgia,serif;color:#223931}
+.prose button{font:inherit;border-bottom:2px dotted #699787;line-height:1.15}
+.prose button:hover,.prose button[aria-pressed=true]{background:#def1df}
+.gloss{font:15px/1.4 system-ui;color:#246954}
+.tools{justify-content:space-between;border-top:1px solid #e0e6dd;margin-top:22px;padding-top:16px;font-size:14px;gap:10px}
+.tools button{text-decoration:underline;text-underline-offset:4px;flex-shrink:0}
+.explain{margin-top:17px;padding:14px 17px;border-left:3px solid #4c8a73;background:#eff6ee;font-size:15px}
+.explain strong{display:block;margin-bottom:4px}
+[hidden]{display:none!important}
+.guide{background:#123f36;color:#f8fcf4;padding:66px 0}
+h2{font:600 clamp(27px,3vw,40px)/1.25 Georgia,"Songti SC",serif;letter-spacing:-.6px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:50px;margin-top:38px}
+.steps h3{font-size:20px;margin:12px 0 8px}
+.steps p{color:#c7e0d4}
+.steps b{color:#f2c174;font:italic 26px Georgia}
+.faq{display:grid;grid-template-columns:1fr 1.6fr;gap:40px;padding:76px 0}
+details{border-bottom:1px solid var(--line);padding:17px 0}
+details:first-child{padding-top:0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+"}details[open] summary:after{content:"−"}
+details p{padding:12px 0 3px;color:#455f56}
+footer{border-top:1px solid var(--line);padding:25px 0 40px;font-size:14px;flex-wrap:wrap}
+footer span{margin-right:auto}
+@media(max-width:910px){.hero{grid-template-columns:1fr;gap:38px;padding:52px 0}.lead{max-width:620px}.steps{gap:24px}.wrap{padding:0 24px}.faq{grid-template-columns:1fr}}
+@media(max-width:640px){nav{gap:12px;min-height:72px}nav a:not(.brand){display:none}.wrap{padding:0 18px}.stage{padding:20px 12px}.sheet{padding:24px 18px}.sheet:after{right:18px}.prose{font-size:19px}.steps{grid-template-columns:1fr}.guide,.faq{padding:44px 0}.tabs button{font-size:13px;padding:6px 9px}footer{gap:12px}h1{font-size:clamp(33px,9vw,43px)}.row{gap:16px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="brand" href="#top"><img alt="" src="data:image/png;base64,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">词笺 Cijian</a><a href="#demo" data-en="Try it">试读</a><a href="#guide" data-en="How it works">使用指南</a><a href="#faq" data-en="FAQ">常见问题</a><button id="language" lang="en">English</button></nav>
+<main class="hero" id="top">
+<div><div class="eyebrow">Cijian &nbsp; / &nbsp; <span data-en="English reading companion">英文原文阅读助手</span></div>
+<h1><span data-en="Stay with">读英文，</span><br><em data-en="the original.">思路不断。</em></h1>
+<p class="lead" data-en="Keep definitions beside the words you look up. Unpack a tricky sentence or follow an argument without leaving the page.">生词的释义留在原词旁。遇到长难句，拆开看主干和从句。读完一段，还能理清作者的思路。</p>
+<div class="row"><button class="cta" id="try" data-en="Try an example">试读一段英文</button><a href="#guide" data-en="How to use it">查看使用指南</a></div>
+<p class="note" data-en="Free Chrome extension · No account required. The store release is pending.">免费 Chrome 扩展 · 无需注册 · 商店版待上架</p>
+</div>
+<div class="stage" id="demo">
+<div class="tabs"><button data-mode="0" data-en="Words">查词</button><button data-mode="1" data-en="Sentence">拆句</button><button data-mode="2" data-en="Paragraph">读段落</button></div>
+<div class="sheet">
+<div class="eyebrow" data-en="Interactive sample">交互示例</div>
+<h2 lang="en">A little more room</h2>
+<div class="prose" lang="en">The library <button data-word="0">raised</button><span class="gloss"></span> funds to <button data-word="1">address</button><span class="gloss"></span> the issue of limited space. Instead of building a new <button data-word="2">wing</button><span class="gloss"></span>, it opened a reading room in a nearby café.</div>
+<div id="result" aria-live="polite" class="explain" hidden><strong></strong><div></div></div>
+<div class="tools"><small id="hint"></small><button id="reset" data-en="Reset">重置</button></div>
+</div>
+</div>
+</main></div>
+<section class="guide" id="guide"><div class="wrap">
+<h2 data-en="Three ways to read a little deeper">读到哪里，就在哪里弄明白</h2>
+<div class="steps">
+<div><b>01</b><h3 data-en="Double-click a word">双击单词</h3><p data-en="On an English web page, double-click a word to keep its meaning inline. Hover over a note and select × to remove it.">在英文网页上双击生词，让释义留在原文里。悬停在注释上，点击 × 单独移除。</p></div>
+<div><b>02</b><h3 data-en="Select a sentence">拖选一句话</h3><p data-en="Choose the sentence tool to find the main clause and see what each modifier refers to. Select several sentences to step through them.">选择「拆解句子」，找出主干和修饰关系。一次选中多句时，可以逐句切换。</p></div>
+<div><b>03</b><h3 data-en="Connect the ideas">理清段落逻辑</h3><p data-en="Select text in a paragraph and use the paragraph tool to trace the claim, supporting details and turns in the argument.">选中段落中的文字，点击「读懂段落」，看作者提出了什么观点、怎样举例、在哪里转折。</p></div>
+</div></div></section>
+<div class="wrap"><section class="faq" id="faq">
+<h2 data-en="Before you start">开始使用前</h2><div>
+<details open><summary data-en="Can I install it now?">现在可以安装吗？</summary><p data-en="The Chinese edition was submitted to the Chrome Web Store. The bilingual 2.1 edition is a preview. This page uses prepared examples, with no model calls.">中文版已提交 Chrome 网上应用店审核。中英文界面的 2.1 版处于预览阶段。本站演示使用预设示例，不会调用模型。</p></details>
+<details><summary data-en="Which languages are supported?">可以翻译成哪些语言？</summary><p data-en="The 2.1 preview reads English originals. Choose Chinese, Spanish, German, French, Japanese, Korean, Portuguese or a simpler explanation in English. Language support depends on your model.">2.1 预览版针对英文原文，支持中文、西班牙语、德语、法语、日语、韩语、葡萄牙语及简单英文解释。实际可用性取决于模型。</p></details>
+<details><summary data-en="Do I need an API key?">一定要配置 API 吗？</summary><p data-en="Basic lookups can use supported Chrome language packs. Full analysis and simpler English require a compatible local model or your own API. Providers may charge for usage.">基础翻译可使用 Chrome 支持的语言包。完整分析和英英解释需要可用的本地模型或自配接口，第三方服务可能收费。</p></details>
+<details><summary data-en="How do I reread without notes?">怎么切回纯英文？</summary><p data-en="On supported web pages press Alt + Shift + J, or Option + Shift + J on Mac. Press again to restore notes.">在支持的网页按 Alt + Shift + J，Mac 上按 Option + Shift + J，再按一次恢复。</p></details>
+<details><summary data-en="Where does my text go?">原文和注释保存在哪里？</summary><p data-en="Notes stay in your browser. When enabled, your chosen API receives selected text, sentence context or a paragraph. Google Translate receives the selection only if you choose it.">注释保存在浏览器本地。启用 API 后，选文、所在句或段落会发送给指定接口。只有主动点击 Google 翻译，才会向它发送选文。</p></details>
+</div></section>
+<footer><span>© Cijian · 词笺</span><a href="../" data-en="Privacy (中文)">隐私政策</a><a href="https://github.com/Mister-leo/cijian/issues" data-en="Send feedback">提交反馈</a><a href="#top" data-en="Back to top">返回顶部</a></footer></div>
+<script>
+const $=s=>document.querySelector(s)
+const words=[...document.querySelectorAll('[data-word]')]
+const tabs=[...document.querySelectorAll('[data-mode]')]
+const labels=[...document.querySelectorAll('[data-en]')]
+labels.forEach(n=>n.dataset.zh=n.textContent)
+let en=(new URLSearchParams(location.search).get('lang')||navigator.language).startsWith('zh')===false
+let mode=0,shown=new Set([0])
+const gloss=[['筹集','解决','侧楼'],['collected','deal with','part of a building']]
+function render(){
+ document.documentElement.lang=en?'en':'zh-CN'
+ document.title=en?'Cijian · Read English in context':'词笺 · 英文原文阅读助手'
+ labels.forEach(n=>n.textContent=en?n.dataset.en:n.dataset.zh)
+ $('#language').textContent=en?'中文':'English'
+ $('#language').lang=en?'zh':'en'
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode))
+ words.forEach((b,i)=>{
+   const active=mode===0&&shown.has(i)
+   b.setAttribute('aria-pressed',active)
+   b.nextElementSibling.textContent=active?(en?' (':'（')+gloss[Number(en)][i]+(en?')':'）'):''
+   b.nextElementSibling.lang=en?'en':'zh'
+ })
+ $('#result').hidden=!mode
+ $('#hint').textContent=mode?(en?'Example based on this passage':'基于这段原文的示例解读'):(en?'Tap a dotted word to toggle a note.':'点击虚线单词，添加或隐藏释义。')
+ $('#result strong').textContent=mode===1?(en?'Main clause · Sentence 2':'第二句的主干'):(en?'Problem → alternative':'问题 → 另一种解决办法')
+ $('#result div').textContent=mode===1?(en?'“It opened a reading room.” It refers to the library. “Instead of building a new wing” tells us which option it chose against.':'“It opened a reading room.” 主语 it 指图书馆。句首的 Instead of building a new wing 交代它放弃了哪个方案。'):(en?'The library needed space. Fundraising gave it options, but the surprise is how it used the money. It found space nearby instead of expanding its own building.':'图书馆需要更多空间。第一句交代筹款的目的，第二句用 Instead of 引出出人意料的做法：借用附近咖啡馆的空间，省去扩建。')
+}
+words.forEach((b,i)=>b.onclick=()=>{mode=0;shown.has(i)?shown.delete(i):shown.add(i);render()})
+tabs.forEach((b,i)=>b.onclick=()=>{mode=i;render()})
+$('#reset').onclick=()=>{mode=0;shown=new Set([0]);render()}
+$('#try').onclick=()=>{mode=0;shown.add(1);render();$('#demo').scrollIntoView({block:'center'});words[2].focus({preventScroll:true})}
+$('#language').onclick=()=>{en=!en;render();const u=new URL(location.href);u.searchParams.set('lang',en?'en':'zh');history.replaceState(null,'',u)}
+render()
+</script>
+</body></html>
