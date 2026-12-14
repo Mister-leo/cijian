@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>词笺 Cijian · 英文原文阅读助手</title>
+<title>词笺 Cijian · Chrome 英文阅读扩展</title>
 <meta name="description" content="Read English in context with inline definitions, sentence breakdowns and paragraph explanations. 词笺让释义留在原词旁，帮你看懂长句和段落。">
 <style>
 :root{--ink:#113f35;--green:#116250;--paper:#faf9f3;--line:#d8dfd5;--mint:#dbf1df;scroll-behavior:smooth;scroll-padding-top:32px}
@@ -64,17 +64,37 @@ footer span{margin-right:auto}
 @media(max-width:910px){.hero{grid-template-columns:1fr;gap:38px;padding:52px 0}.lead{max-width:620px}.steps{gap:24px}.wrap{padding:0 24px}.faq{grid-template-columns:1fr}}
 @media(max-width:640px){nav{gap:12px;min-height:72px}nav a:not(.brand){display:none}.wrap{padding:0 18px}.stage{padding:20px 12px}.sheet{padding:24px 18px}.sheet:after{right:18px}.prose{font-size:19px}.steps{grid-template-columns:1fr}.guide,.faq{padding:44px 0}.tabs button{font-size:13px;padding:6px 9px}footer{gap:12px}h1{font-size:clamp(33px,9vw,43px)}.row{gap:16px;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+
+.chrome{display:inline-flex;align-items:center;gap:9px;font-weight:650;color:#105849;background:#e2efe5;padding:6px 13px;border:1px solid #c8dfd0;border-radius:99px;font-size:15px}
+.chrome:before{content:"";width:21px;height:21px;border-radius:50%;background:radial-gradient(circle,#397ee9 0 29%,white 30% 36%,transparent 37%),conic-gradient(from -60deg,#e84539 0 33.33%,#f6bc20 0 66.67%,#209956 0)}
+nav .install-link{display:inline-flex;padding:9px 17px;align-items:center}
+.download{display:inline-flex;align-items:center;justify-content:center;gap:9px;line-height:1.5}
+.download:before{content:"";width:19px;height:19px;background:currentColor;clip-path:polygon(45% 0,55% 0,55% 53%,76% 32%,83% 39%,50% 73%,17% 39%,24% 32%,45% 53%,45% 0,45% 100%,0 100%,0 76%,10% 76%,10% 90%,90% 90%,90% 76%,100% 76%,100% 100%,45% 100%)}
+#try,.note a,#install a:not(.cta){color:var(--green);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#install{padding:60px 0 24px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.6fr;gap:40px}
+#install h2{margin-bottom:14px}
+#install .download{margin-top:20px}
+#install ol{padding-left:24px;margin:0}
+#install li{padding-left:5px;margin-bottom:14px}
+#install li::marker{font-weight:700;color:var(--green)}
+#install code{background:#e4ede4;border-radius:5px;padding:2px 4px;font-size:14px;overflow-wrap:anywhere}
+#copy{color:#116658;font-size:14px;text-decoration:underline;margin-left:6px}
+#install small{display:block;margin-top:14px}
+.faq{padding-top:50px}
+@media(max-width:910px){#install{grid-template-columns:1fr;gap:24px}nav{gap:14px}}
+@media(max-width:760px){nav a:not(.brand):not(.install-link){display:none}nav a.install-link{display:inline-flex;padding:8px 11px;font-size:14px}nav{gap:9px}.brand{font-size:17px;gap:3px}.brand img{width:32px;height:32px}nav button{font-size:13px;padding:4px 9px}.hero .row{gap:15px}.download{padding:13px 17px}#install{padding-top:38px}}
+@media(max-width:380px){.brand{font-size:15px}nav{gap:6px}nav a.install-link{font-size:13px;padding:7px 9px}.brand img{width:26px;height:26px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav><a class="brand" href="#top"><img alt="" src="data:image/png;base64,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">词笺 Cijian</a><a href="#demo" data-en="Try it">试读</a><a href="#guide" data-en="How it works">使用指南</a><a href="#faq" data-en="FAQ">常见问题</a><button id="language" lang="en">English</button></nav>
+<nav><a class="brand" href="#top"><img alt="" src="data:image/png;base64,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">词笺 Cijian</a><a href="#demo" data-en="Try it">试读</a><a href="#guide" data-en="How it works">使用指南</a><a href="#faq" data-en="FAQ">常见问题</a><button id="language" lang="en">English</button><a class="cta install-link" href="#install" data-en="Install">安装扩展</a></nav>
 <main class="hero" id="top">
-<div><div class="eyebrow">Cijian &nbsp; / &nbsp; <span data-en="English reading companion">英文原文阅读助手</span></div>
+<div><div class="chrome" data-en="Free Chrome extension">免费 Chrome 浏览器扩展</div>
 <h1><span data-en="Stay with">读英文，</span><br><em data-en="the original.">思路不断。</em></h1>
 <p class="lead" data-en="Keep definitions beside the words you look up. Unpack a tricky sentence or follow an argument without leaving the page.">生词的释义留在原词旁。遇到长难句，拆开看主干和从句。读完一段，还能理清作者的思路。</p>
-<div class="row"><button class="cta" id="try" data-en="Try an example">试读一段英文</button><a href="#guide" data-en="How to use it">查看使用指南</a></div>
-<p class="note" data-en="Free Chrome extension · No account required. The store release is pending.">免费 Chrome 扩展 · 无需注册 · 商店版待上架</p>
+<div class="row"><a class="cta download" href="../translator-2.1.0.zip" download="translator-2.1.0.zip" data-en="Download for Chrome">下载 Chrome 扩展</a><button id="try" data-en="Try a sample">在线试读</button></div>
+<p class="note"><span data-en="v2.1 preview · ZIP · Desktop Chrome">v2.1 预览版 · ZIP · 适用于桌面版 Chrome</span><br><a href="#install" data-en="How to install the ZIP">下载后如何安装？</a></p>
 </div>
 <div class="stage" id="demo">
 <div class="tabs"><button data-mode="0" data-en="Words">查词</button><button data-mode="1" data-en="Sentence">拆句</button><button data-mode="2" data-en="Paragraph">读段落</button></div>
@@ -94,9 +114,20 @@ footer span{margin-right:auto}
 <div><b>02</b><h3 data-en="Select a sentence">拖选一句话</h3><p data-en="Choose the sentence tool to find the main clause and see what each modifier refers to. Select several sentences to step through them.">选择「拆解句子」，找出主干和修饰关系。一次选中多句时，可以逐句切换。</p></div>
 <div><b>03</b><h3 data-en="Connect the ideas">理清段落逻辑</h3><p data-en="Select text in a paragraph and use the paragraph tool to trace the claim, supporting details and turns in the argument.">选中段落中的文字，点击「读懂段落」，看作者提出了什么观点、怎样举例、在哪里转折。</p></div>
 </div></div></section>
-<div class="wrap"><section class="faq" id="faq">
+<div class="wrap"><section id="install">
+<div><h2 data-en="Install in Chrome">安装到 Chrome</h2>
+<p data-en="Use the ZIP without visiting the Chrome Web Store. The store edition is pending review.">无需访问 Chrome 网上应用店，下载 ZIP 即可手动安装。商店版正在审核。</p>
+<a class="cta download" href="../translator-2.1.0.zip" download="translator-2.1.0.zip" data-en="Download for Chrome">下载 Chrome 扩展</a>
+<small><span data-en="v2.1.0 preview · 41 KB · ">v2.1.0 预览版 · 41 KB · </span><a href="https://github.com/Mister-leo/cijian/blob/main/translator-2.1.0.zip" data-en="GitHub backup">GitHub 备用下载</a></small></div>
+<div><ol>
+<li data-en="Download and extract the ZIP to a permanent folder. Keep the folder after installing.">下载并解压 ZIP，放在固定位置。安装后请保留解压目录。</li>
+<li><span data-en="Paste this address into the Chrome address bar and press Enter.">复制下面的地址到 Chrome 地址栏，按回车打开。</span><br><code>chrome://extensions/</code><button id="copy" data-en="Copy">复制地址</button></li>
+<li data-en="Turn on Developer mode, click Load unpacked and select the extracted folder containing manifest.json.">打开右上角的「开发者模式」，点击「加载已解压的扩展程序」，选择包含 manifest.json 的文件夹。</li>
+<li data-en="Refresh an English web page and double-click a word. Pin Cijian from the Extensions menu to change languages.">刷新英文网页，双击单词试用。在扩展程序菜单中固定词笺，点击图标可切换释义语言。</li>
+</ol><small data-en="Only install files you trust. Manual installations need manual updates. Managed browsers may restrict developer mode.">请只安装可信文件。手动安装版需自行更新，受管理的浏览器可能限制开发者模式。</small></div>
+</section><section class="faq" id="faq">
 <h2 data-en="Before you start">开始使用前</h2><div>
-<details open><summary data-en="Can I install it now?">现在可以安装吗？</summary><p data-en="The Chinese edition was submitted to the Chrome Web Store. The bilingual 2.1 edition is a preview. This page uses prepared examples, with no model calls.">中文版已提交 Chrome 网上应用店审核。中英文界面的 2.1 版处于预览阶段。本站演示使用预设示例，不会调用模型。</p></details>
+<details open><summary data-en="Do I need the Chrome Web Store?">无法访问商店也能安装吗？</summary><p data-en="Yes. Use the direct ZIP download and follow the manual installation steps above. The interactive sample on this page uses prepared examples and makes no AI requests.">可以。使用本页的 ZIP 直链下载，按上方步骤手动安装。页面试读为预设示例，不会调用 AI。</p></details>
 <details><summary data-en="Which languages are supported?">可以翻译成哪些语言？</summary><p data-en="The 2.1 preview reads English originals. Choose Chinese, Spanish, German, French, Japanese, Korean, Portuguese or a simpler explanation in English. Language support depends on your model.">2.1 预览版针对英文原文，支持中文、西班牙语、德语、法语、日语、韩语、葡萄牙语及简单英文解释。实际可用性取决于模型。</p></details>
 <details><summary data-en="Do I need an API key?">一定要配置 API 吗？</summary><p data-en="Basic lookups can use supported Chrome language packs. Full analysis and simpler English require a compatible local model or your own API. Providers may charge for usage.">基础翻译可使用 Chrome 支持的语言包。完整分析和英英解释需要可用的本地模型或自配接口，第三方服务可能收费。</p></details>
 <details><summary data-en="How do I reread without notes?">怎么切回纯英文？</summary><p data-en="On supported web pages press Alt + Shift + J, or Option + Shift + J on Mac. Press again to restore notes.">在支持的网页按 Alt + Shift + J，Mac 上按 Option + Shift + J，再按一次恢复。</p></details>
@@ -114,7 +145,7 @@ let mode=0,shown=new Set([0])
 const gloss=[['筹集','解决','侧楼'],['collected','deal with','part of a building']]
 function render(){
  document.documentElement.lang=en?'en':'zh-CN'
- document.title=en?'Cijian · Read English in context':'词笺 · 英文原文阅读助手'
+ document.title=en?'Cijian · Chrome extension for reading English':'词笺 · Chrome 英文阅读扩展'
  labels.forEach(n=>n.textContent=en?n.dataset.en:n.dataset.zh)
  $('#language').textContent=en?'中文':'English'
  $('#language').lang=en?'zh':'en'
@@ -132,6 +163,11 @@ function render(){
 }
 words.forEach((b,i)=>b.onclick=()=>{mode=0;shown.has(i)?shown.delete(i):shown.add(i);render()})
 tabs.forEach((b,i)=>b.onclick=()=>{mode=i;render()})
+$('#copy').onclick=async()=>{
+ const code=$('#install code')
+ try{await navigator.clipboard.writeText(code.textContent);$('#copy').textContent=en?'Copied':'已复制'}
+ catch{const range=document.createRange();range.selectNodeContents(code);getSelection().removeAllRanges();getSelection().addRange(range);$('#copy').textContent=en?'Copy selection':'请手动复制'}
+}
 $('#reset').onclick=()=>{mode=0;shown=new Set([0]);render()}
 $('#try').onclick=()=>{mode=0;shown.add(1);render();$('#demo').scrollIntoView({block:'center'});words[2].focus({preventScroll:true})}
 $('#language').onclick=()=>{en=!en;render();const u=new URL(location.href);u.searchParams.set('lang',en?'en':'zh');history.replaceState(null,'',u)}
